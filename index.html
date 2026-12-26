@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sonnet">
+  <title>魔法歴史学院・一問一答の試練（明治(2)・大正・昭和）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sonnet aged parchment palette) */
+      --background: #f5efe0;
+      --surface-container-low: #f8f3e7;
+      --surface-container: #ece3cf;
+      --surface-container-high: #e4d8bf;
+
+      /* Ink */
+      --on-surface: #1f1a17;
+      --on-surface-variant: #4a3f38;
+
+      /* Rules */
+      --outline: #a8843f;
+      --outline-variant: #d8c7a3;
+
+      /* Accents */
+      --primary: #6b1424;
+      --on-primary: #f5efe0;
+      --primary-container: #efe0dc;
+      --on-primary-container: #4a0d18;
+      --secondary: #2f4a3a;
+      --on-secondary: #f5efe0;
+      --tertiary: #7d5b1e;
+      --error: #9b2c1f;
+      --on-error: #f5efe0;
+
+      /* Semantic */
+      --positive: #24573a;
+      --on-positive: #f5efe0;
+      --positive-container: #e0ece4;
+      --warning: #8a5e14;
+      --warning-container: #f3e6cc;
+
+      /* House colors (accessible >= 4.5:1 against ivory or light text) */
+      --house-lion: #7a1824;
+      --house-lion-bg: #f1dfe0;
+      --house-eagle: #1d4269;
+      --house-eagle-bg: #dde6f0;
+      --house-bear: #805710;
+      --house-bear-bg: #f2e8d2;
+      --house-serpent: #244f38;
+      --house-serpent-bg: #deebe3;
+
+      /* Data series */
+      --data-1: #6b1424;
+      --data-2: #2f4a3a;
+      --data-3: #a8843f;
+      --data-4: #3d5a73;
+      --data-context: #b9ad9c;
+
+      /* Focus ring */
+      --focus: #6b1424;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans JP', 'Crimson Pro', sans-serif;
+      --font-label: 'Noto Sans JP', 'JetBrains Mono', monospace;
+      --font-latin: 'Cormorant Garamond', serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --gilt-rule: 1px solid var(--outline);
+      --gilt-rule-soft: 1px solid var(--outline-variant);
+      --gilt-frame-inset: 5px;
+      --paper-vignette: inset 0 0 90px rgba(120, 90, 40, 0.16);
+      --magic-glow: 0 0 24px rgba(168, 132, 63, 0.28);
+      --shadow-subtle: 0 2px 10px rgba(31, 26, 23, 0.06);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    button:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page shell with subtle vignette */
+    .page-shell {
+      min-height: 100vh;
+      box-shadow: var(--paper-vignette);
+      padding-bottom: var(--space-2xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1040px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Academy Top Bar */
+    .academy-topbar {
+      border-bottom: var(--gilt-rule);
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-lg);
+    }
+    .academy-topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-crest-mini {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .brand-title-text {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .brand-sub-text {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .status-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--gilt-rule-soft);
+      background-color: var(--background);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .stat-badge strong {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--primary);
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--gilt-rule);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-btn:hover {
+      background-color: var(--primary-container);
+    }
+    .nav-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Gilt Double Frame (Sonnet #1 treatment: 1 prominent frame per view) */
+    .gilt-frame {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule);
+      outline: var(--gilt-rule);
+      outline-offset: calc(-1 * var(--gilt-frame-inset));
+      padding: var(--space-xl);
+    }
+    .ruled {
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      border-bottom: var(--gilt-rule-soft);
+      padding-bottom: var(--space-sm);
+      margin: 0 0 var(--space-md) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Magic Circle Backdrop */
+    .magic-hero {
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+    .magic-circle-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 340px;
+      height: 340px;
+      transform: translate(-50%, -50%);
+      opacity: 0.14;
+      pointer-events: none;
+      color: var(--outline);
+      animation: rotateSlow 48s linear infinite;
+    }
+    .magic-hero-content {
+      position: relative;
+      z-index: 1;
+    }
+    .latin-kicker {
+      font-family: var(--font-latin);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .hero-lede {
+      max-width: 60ch;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    @keyframes rotateSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 rgba(168, 132, 63, 0); }
+      50% { box-shadow: var(--magic-glow); }
+      100% { box-shadow: 0 0 0 rgba(168, 132, 63, 0); }
+    }
+
+    /* Resume Banner */
+    .resume-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--warning-container);
+      border: 1px solid var(--warning);
+      padding: var(--space-md) var(--space-lg);
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+    .resume-banner-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* House Selection Grid */
+    .house-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .house-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: var(--space-lg) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule-soft);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .house-card:hover {
+      background-color: var(--surface-container);
+      transform: translateY(-2px);
+    }
+    .house-card.selected {
+      background-color: var(--surface-container);
+      box-shadow: 0 0 0 2px var(--primary), var(--magic-glow);
+    }
+    .house-card[data-house="lion"].selected { box-shadow: 0 0 0 2px var(--house-lion), var(--magic-glow); background-color: var(--house-lion-bg); }
+    .house-card[data-house="eagle"].selected { box-shadow: 0 0 0 2px var(--house-eagle), var(--magic-glow); background-color: var(--house-eagle-bg); }
+    .house-card[data-house="bear"].selected { box-shadow: 0 0 0 2px var(--house-bear), var(--magic-glow); background-color: var(--house-bear-bg); }
+    .house-card[data-house="serpent"].selected { box-shadow: 0 0 0 2px var(--house-serpent), var(--magic-glow); background-color: var(--house-serpent-bg); }
+
+    .house-crest {
+      width: 56px;
+      height: 56px;
+      margin-bottom: var(--space-sm);
+    }
+    .house-name {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .house-motto {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .house-check-mark {
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Unit Selection Grid */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .unit-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule-soft);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .unit-card:hover {
+      background-color: var(--surface-container);
+    }
+    .unit-card.selected {
+      background-color: var(--primary-container);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .unit-era-tag {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      padding: 2px var(--space-sm);
+      margin-bottom: var(--space-sm);
+      align-self: flex-start;
+    }
+    .unit-name {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .unit-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .unit-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      border-top: var(--gilt-rule-soft);
+      padding-top: var(--space-sm);
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xl);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .btn-positive {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--positive);
+      color: var(--on-positive);
+      border: 1px solid var(--positive);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-positive:hover { opacity: 0.92; }
+
+    .btn-retry {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--surface-container);
+      color: var(--error);
+      border: 1px solid var(--error);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-retry:hover {
+      background-color: var(--primary-container);
+    }
+
+    .centered-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    /* House Points Standings Panel */
+    .standings-panel {
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule-soft);
+      padding: var(--space-lg);
+    }
+    .standings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .standing-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .standing-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .gauge-track {
+      height: 12px;
+      background-color: var(--surface-container-high);
+      border: var(--gilt-rule-soft);
+      overflow: hidden;
+      position: relative;
+    }
+    .gauge-fill {
+      height: 100%;
+      width: 0%;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .gauge-fill.lion { background-color: var(--house-lion); }
+    .gauge-fill.eagle { background-color: var(--house-eagle); }
+    .gauge-fill.bear { background-color: var(--house-bear); }
+    .gauge-fill.serpent { background-color: var(--house-serpent); }
+
+    /* Quiz Arena */
+    .quiz-hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-md);
+      align-items: center;
+    }
+    .hud-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hud-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .hud-value {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .quiz-progress-bar {
+      height: 10px;
+      background-color: var(--surface-container-high);
+      border: var(--gilt-rule-soft);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-card-stage {
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+    .quiz-card-stage.glow-flash {
+      animation: pulseGlow 900ms var(--ease-out);
+    }
+    .question-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .era-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-md);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background-color: var(--surface-container-low);
+    }
+    .retry-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-md);
+      border: 1px solid var(--warning);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--warning);
+      background-color: var(--warning-container);
+    }
+    .question-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 48ch;
+      margin: 0 auto var(--space-lg) auto;
+      text-align: left;
+    }
+
+    .answer-scroll {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--gilt-rule);
+      text-align: left;
+      max-width: 60ch;
+      margin-inline: auto;
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+    .answer-box {
+      background-color: var(--background);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .answer-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .answer-term {
+      font-family: var(--font-headline);
+      font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .answer-reading {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .explanation-box {
+      background-color: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--gilt-rule-soft);
+    }
+    .explanation-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .explanation-text {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.75;
+    }
+
+    .point-toast {
+      display: inline-block;
+      margin-top: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+      font-size: 0.875rem;
+      font-weight: 700;
+      animation: fadeSlideUp var(--dur-micro) var(--ease-out);
+    }
+
+    /* Results Screen */
+    .rank-emblem-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .rank-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.3rem);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-md);
+      border-block: var(--gilt-rule);
+      padding-block: var(--space-md);
+      margin-block: var(--space-lg);
+    }
+    .summary-stat-cell {
+      text-align: center;
+    }
+    .summary-stat-num {
+      font-family: var(--font-headline);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .summary-stat-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Trivia Collection */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .filter-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--gilt-rule);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .trivia-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .trivia-card {
+      background-color: var(--surface-container-low);
+      border: var(--gilt-rule-soft);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .trivia-card.unlocked {
+      border: var(--gilt-rule);
+      background-color: var(--surface-container-low);
+    }
+    .trivia-card.locked {
+      background-color: var(--surface-container);
+      opacity: 0.86;
+    }
+    .trivia-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .trivia-title {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .trivia-body {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.7;
+    }
+    .trivia-condition {
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* Footer */
+    .academy-footer {
+      max-width: 1040px;
+      margin: var(--space-xl) auto 0 auto;
+      padding: var(--space-lg);
+      border-top: var(--gilt-rule-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .btn-danger-ghost {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: 1px solid var(--error);
+      color: var(--error);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-danger-ghost:hover {
+      background-color: var(--primary-container);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Container queries for responsive inner cards */
+    .card-wrapper { container-type: inline-size; }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .gilt-frame { padding: var(--space-lg) var(--space-md); }
+      .academy-topbar { padding: var(--space-sm) var(--space-md); }
+      .centered-actions { flex-direction: column; width: 100%; }
+      .centered-actions > button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Persistent Academy Top Navigation -->
+    <header class="academy-topbar">
+      <div class="academy-topbar-inner">
+        <div class="brand-cluster">
+          <div class="brand-crest-mini" id="topbar-crest" aria-hidden="true"></div>
+          <div>
+            <p class="brand-title-text">魔法歴史学院・近代史の試練</p>
+            <p class="brand-sub-text">小学5年社会 第16〜18回（明治(2)・大正・昭和）完全網羅</p>
+          </div>
+        </div>
+        <div class="status-pill-row">
+          <span class="stat-badge" id="topbar-house-badge">寮: <strong>赤の獅子</strong></span>
+          <span class="stat-badge">ポイント: <strong id="topbar-points">0 PT</strong></span>
+          <span class="stat-badge">称号: <strong id="topbar-rank">歴史見習い</strong></span>
+          <button type="button" class="nav-btn active" id="nav-home-btn" onclick="navigateTo('home')">
+            <i data-lucide="scroll-text" width="16" height="16"></i>
+            玄関ホール
+          </button>
+          <button type="button" class="nav-btn" id="nav-trivia-btn" onclick="navigateTo('trivia')">
+            <i data-lucide="book-open" width="16" height="16"></i>
+            秘密の図鑑 (<span id="topbar-trivia-count">0/12</span>)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-grid">
+      <!-- VIEW 1: HOME (Sorting & Unit Selection) -->
+      <section id="view-home" class="card-wrapper">
+        <div class="gilt-frame magic-hero">
+          <svg class="magic-circle-bg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 3"/>
+            <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="1"/>
+            <polygon points="100,12 176,144 24,144" fill="none" stroke="currentColor" stroke-width="1"/>
+            <polygon points="100,188 24,56 176,56" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="100" cy="100" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <div class="magic-hero-content">
+            <p class="latin-kicker">Schola Historiae — Meiji, Taisho &amp; Showa</p>
+            <h1 class="hero-title">歴史の魔法を極める一問一答の試練</h1>
+            <p class="hero-lede">
+              所属する寮を選び、明治時代(2)・大正時代・昭和時代の重要語句を唱えよう。間違えた問題は「復習の陣」で正解するまで何度でも出題され、確かな知識として身につきます。
+            </p>
+          </div>
+        </div>
+
+        <!-- Resume active session banner if present -->
+        <div id="resume-banner" class="resume-banner hidden" style="margin-top: var(--space-lg);">
+          <p class="resume-banner-text" id="resume-banner-desc">途中の修業記録が見つかりました。</p>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn-primary" onclick="resumeSavedSession()">
+              <i data-lucide="play" width="16" height="16"></i>
+              前回の続きから再開
+            </button>
+            <button type="button" class="btn-secondary" onclick="discardSavedSession()">
+              破棄して新しく始める
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 1: Select House -->
+        <div style="margin-top: var(--space-lg);">
+          <h2 class="section-title">
+            <i data-lucide="shield" width="20" height="20"></i>
+            1. 所属する魔法寮を選ぼう
+          </h2>
+          <div class="house-grid" id="house-grid">
+            <button type="button" class="house-card selected" data-house="lion" onclick="selectHouse('lion')">
+              <div class="house-crest" id="crest-lion" aria-hidden="true"></div>
+              <h3 class="house-name">赤の獅子</h3>
+              <p class="house-motto">勇気と情熱で歴史を切り拓く</p>
+              <span class="house-check-mark" id="house-mark-lion">選択中</span>
+            </button>
+            <button type="button" class="house-card" data-house="eagle" onclick="selectHouse('eagle')">
+              <div class="house-crest" id="crest-eagle" aria-hidden="true"></div>
+              <h3 class="house-name">青の鷹</h3>
+              <p class="house-motto">知性と洞察で真理を見抜く</p>
+              <span class="house-check-mark" id="house-mark-eagle"></span>
+            </button>
+            <button type="button" class="house-card" data-house="bear" onclick="selectHouse('bear')">
+              <div class="house-crest" id="crest-bear" aria-hidden="true"></div>
+              <h3 class="house-name">黄の羆</h3>
+              <p class="house-motto">誠実と粘り強さで積み上げる</p>
+              <span class="house-check-mark" id="house-mark-bear"></span>
+            </button>
+            <button type="button" class="house-card" data-house="serpent" onclick="selectHouse('serpent')">
+              <div class="house-crest" id="crest-serpent" aria-hidden="true"></div>
+              <h3 class="house-name">緑の蛇</h3>
+              <p class="house-motto">探究心と野心で頂点を目指す</p>
+              <span class="house-check-mark" id="house-mark-serpent"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Select Scope -->
+        <div style="margin-top: var(--space-lg);">
+          <h2 class="section-title">
+            <i data-lucide="compass" width="20" height="20"></i>
+            2. 挑戦する学習範囲を選ぼう
+          </h2>
+          <div class="unit-grid" id="unit-grid">
+            <button type="button" class="unit-card selected" data-unit="u16" onclick="selectUnit('u16')">
+              <div>
+                <span class="unit-era-tag">第16回</span>
+                <h3 class="unit-name">明治時代(2)</h3>
+                <p class="unit-desc">自由民権運動、大日本帝国憲法、条約改正、日清・日露戦争、近代産業と明治の文化。</p>
+              </div>
+              <div class="unit-meta">
+                <span>全28問</span>
+                <span id="unit-status-u16">未挑戦</span>
+              </div>
+            </button>
+            <button type="button" class="unit-card" data-unit="u17" onclick="selectUnit('u17')">
+              <div>
+                <span class="unit-era-tag">第17回</span>
+                <h3 class="unit-name">大正時代</h3>
+                <p class="unit-desc">第一次世界大戦、国際連盟、大正デモクラシー、社会運動、関東大震災と大衆文化。</p>
+              </div>
+              <div class="unit-meta">
+                <span>全22問</span>
+                <span id="unit-status-u17">未挑戦</span>
+              </div>
+            </button>
+            <button type="button" class="unit-card" data-unit="u18" onclick="selectUnit('u18')">
+              <div>
+                <span class="unit-era-tag">第18回</span>
+                <h3 class="unit-name">昭和時代</h3>
+                <p class="unit-desc">恐慌から戦争への道、戦時下のくらし、民主化改革、日本国憲法、高度経済成長と現代。</p>
+              </div>
+              <div class="unit-meta">
+                <span>全28問</span>
+                <span id="unit-status-u18">未挑戦</span>
+              </div>
+            </button>
+            <button type="button" class="unit-card" data-unit="all" onclick="selectUnit('all')">
+              <div>
+                <span class="unit-era-tag">第16〜18回</span>
+                <h3 class="unit-name">全範囲まとめ</h3>
+                <p class="unit-desc">明治(2)・大正・昭和の全78問を一気に総復習！歴史大魔導士への最終試練。</p>
+              </div>
+              <div class="unit-meta">
+                <span>全78問</span>
+                <span id="unit-status-all">未挑戦</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="centered-actions">
+            <button type="button" class="btn-primary" onclick="startQuiz()">
+              <i data-lucide="wand-2" width="18" height="18"></i>
+              この範囲で修業を始める
+            </button>
+          </div>
+        </div>
+
+        <!-- House Standings Gauge -->
+        <div class="standings-panel" style="margin-top: var(--space-lg);">
+          <h2 class="section-title" style="font-size: var(--subhead-size);">
+            <i data-lucide="trophy" width="18" height="18"></i>
+            魔法学院 ハウスポイント・砂時計ゲージ
+          </h2>
+          <div class="standings-grid" id="standings-grid">
+            <div class="standing-item">
+              <div class="standing-head"><span>赤の獅子</span><span id="pts-lion">0 PT</span></div>
+              <div class="gauge-track"><div class="gauge-fill lion" id="bar-lion"></div></div>
+            </div>
+            <div class="standing-item">
+              <div class="standing-head"><span>青の鷹</span><span id="pts-eagle">0 PT</span></div>
+              <div class="gauge-track"><div class="gauge-fill eagle" id="bar-eagle"></div></div>
+            </div>
+            <div class="standing-item">
+              <div class="standing-head"><span>黄の羆</span><span id="pts-bear">0 PT</span></div>
+              <div class="gauge-track"><div class="gauge-fill bear" id="bar-bear"></div></div>
+            </div>
+            <div class="standing-item">
+              <div class="standing-head"><span>緑の蛇</span><span id="pts-serpent">0 PT</span></div>
+              <div class="gauge-track"><div class="gauge-fill serpent" id="bar-serpent"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: QUIZ ARENA -->
+      <section id="view-quiz" class="hidden">
+        <!-- HUD Bar -->
+        <div class="quiz-hud">
+          <div class="hud-metric">
+            <span class="hud-label">挑戦中の書</span>
+            <span class="hud-value" id="quiz-unit-label">第16回：明治時代(2)</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-label" id="quiz-phase-label">本戦の進行</span>
+            <span class="hud-value" id="quiz-progress-text">1 / 28 問</span>
+            <div class="quiz-progress-bar">
+              <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-label">復習キュー残り / 連続正解</span>
+            <span class="hud-value"><span id="quiz-retry-count">0問</span> ・ <span id="quiz-combo-count">0連続</span></span>
+          </div>
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn-secondary" onclick="pauseAndGoHome()">
+              <i data-lucide="arrow-left" width="16" height="16"></i>
+              中断して戻る
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Gilt Frame -->
+        <div class="gilt-frame quiz-card-stage" id="quiz-card-frame" style="margin-top: var(--space-lg);">
+          <svg class="magic-circle-bg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="5 4"/>
+            <polygon points="100,16 172,140 28,140" fill="none" stroke="currentColor" stroke-width="0.9"/>
+            <polygon points="100,184 28,60 172,60" fill="none" stroke="currentColor" stroke-width="0.9"/>
+          </svg>
+          <div class="magic-hero-content">
+            <div class="question-meta-tags">
+              <span class="era-badge" id="q-topic-badge">第16回・自由民権運動</span>
+              <span class="retry-badge hidden" id="q-retry-badge">
+                <i data-lucide="rotate-ccw" width="14" height="14"></i>
+                再出題：記憶を定着させよう！
+              </span>
+            </div>
+
+            <p class="question-prompt" id="q-prompt-text">ここに問題が表示されます。</p>
+
+            <!-- Step A: Reveal Button -->
+            <div id="quiz-reveal-area" class="centered-actions">
+              <button type="button" class="btn-primary" id="btn-reveal-answer" onclick="revealAnswer()">
+                <i data-lucide="sparkles" width="18" height="18"></i>
+                分かった！（解答と解説を見る）
+              </button>
+            </div>
+
+            <!-- Step B: Answer + Explanation + Self-Assessment -->
+            <div id="quiz-answer-area" class="answer-scroll hidden">
+              <div class="answer-box">
+                <p class="answer-kicker">正答</p>
+                <p class="answer-term" id="q-answer-text">解答用語</p>
+                <p class="answer-reading" id="q-reading-text"></p>
+              </div>
+              <div class="explanation-box">
+                <p class="explanation-kicker">
+                  <i data-lucide="feather" width="15" height="15"></i>
+                  魔法歴史ノートの解説
+                </p>
+                <p class="explanation-text" id="q-explanation-text">解説文</p>
+              </div>
+
+              <div class="centered-actions" style="margin-top: var(--space-lg);">
+                <button type="button" class="btn-positive" onclick="markCorrect()">
+                  <i data-lucide="check-circle-2" width="18" height="18"></i>
+                  正解した！（ポイント獲得）
+                </button>
+                <button type="button" class="btn-retry" onclick="markWrong()">
+                  <i data-lucide="rotate-ccw" width="18" height="18"></i>
+                  間違えた（後で再出題）
+                </button>
+              </div>
+            </div>
+
+            <div id="quiz-toast-slot" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RESULTS -->
+      <section id="view-result" class="hidden">
+        <div class="gilt-frame magic-hero">
+          <svg class="magic-circle-bg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            <polygon points="100,12 176,144 24,144" fill="none" stroke="currentColor" stroke-width="1"/>
+            <polygon points="100,188 24,56 176,56" fill="none" stroke="currentColor" stroke-width="1"/>
+          </svg>
+          <div class="magic-hero-content">
+            <div class="rank-emblem-box">
+              <p class="latin-kicker">Trial Completed — Certificate of Mastery</p>
+              <h1 class="rank-title" id="result-rank-title">歴史大魔導士</h1>
+              <p class="hero-lede" id="result-rank-message">素晴らしい記憶力です！全問を完全にマスターしました。</p>
+            </div>
+
+            <div class="summary-stats-grid">
+              <div class="summary-stat-cell">
+                <p class="summary-stat-num" id="res-first-try">0 / 0</p>
+                <p class="summary-stat-label">一発正解数（初見正答率）</p>
+              </div>
+              <div class="summary-stat-cell">
+                <p class="summary-stat-num" id="res-retries">0問</p>
+                <p class="summary-stat-label">再出題で克服した数</p>
+              </div>
+              <div class="summary-stat-cell">
+                <p class="summary-stat-num" id="res-earned-pts">+0 PT</p>
+                <p class="summary-stat-label">今回獲得した寮ポイント</p>
+              </div>
+              <div class="summary-stat-cell">
+                <p class="summary-stat-num" id="res-best-combo">0連続</p>
+                <p class="summary-stat-label">最高連続正解</p>
+              </div>
+            </div>
+
+            <div id="result-unlocked-trivia-box" class="hidden" style="text-align: left; margin-top: var(--space-lg);">
+              <h2 class="section-title" style="font-size: var(--subhead-size);">
+                <i data-lucide="sparkles" width="18" height="18"></i>
+                新しく解放された秘密のトリビアカード！
+              </h2>
+              <div class="trivia-grid" id="result-unlocked-list"></div>
+            </div>
+
+            <div class="centered-actions">
+              <button type="button" class="btn-primary" onclick="navigateTo('trivia')">
+                <i data-lucide="book-open" width="18" height="18"></i>
+                秘密のトリビア図鑑を見る
+              </button>
+              <button type="button" class="btn-secondary" onclick="startQuiz()">
+                <i data-lucide="rotate-cw" width="18" height="18"></i>
+                もう一度この範囲に挑戦
+              </button>
+              <button type="button" class="btn-secondary" onclick="navigateTo('home')">
+                <i data-lucide="home" width="18" height="18"></i>
+                玄関ホールへ戻る
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SECRET TRIVIA COLLECTION -->
+      <section id="view-trivia" class="hidden">
+        <div class="gilt-frame" style="margin-bottom: var(--space-lg); text-align: center;">
+          <p class="latin-kicker">Secret Archives of Modern Japan</p>
+          <h1 class="hero-title" style="margin-bottom: var(--space-xs);">秘密の歴史トリビア図鑑</h1>
+          <p class="hero-lede">
+            修業を進めて条件を達成すると、明治・大正・昭和の「教科書には載りきらない裏話や豆知識」カードが解放されます。
+          </p>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="時代フィルター">
+          <button type="button" class="filter-btn active" data-filter="all" onclick="setTriviaFilter('all')">すべて (12)</button>
+          <button type="button" class="filter-btn" data-filter="meiji" onclick="setTriviaFilter('meiji')">明治時代 (4)</button>
+          <button type="button" class="filter-btn" data-filter="taisho" onclick="setTriviaFilter('taisho')">大正時代 (4)</button>
+          <button type="button" class="filter-btn" data-filter="showa" onclick="setTriviaFilter('showa')">昭和時代 (4)</button>
+        </div>
+
+        <div class="trivia-grid" id="trivia-grid"></div>
+      </section>
+    </main>
+
+    <footer class="academy-footer">
+      <span>小学5年生社会 第16回（明治(2)）・第17回（大正）・第18回（昭和）対応 一問一答学習アプリ</span>
+      <button type="button" class="btn-danger-ghost" id="btn-reset-all" onclick="handleResetProgress(this)">
+        記録をリセットする
+      </button>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. HOUSE DEFINITIONS & SVG CRESTS
+    // =========================================================================
+    const HOUSES = {
+      lion: {
+        id: `lion`,
+        name: `赤の獅子`,
+        svg: `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+          <path d="M12 8 H52 V34 C52 48 32 58 32 58 C32 58 12 48 12 34 Z" fill="var(--house-lion-bg)" stroke="var(--house-lion)" stroke-width="3"/>
+          <circle cx="32" cy="28" r="11" fill="none" stroke="var(--house-lion)" stroke-width="2.5"/>
+          <path d="M24 22 L21 16 L28 19 M40 22 L43 16 L36 19 M27 32 Q32 37 37 32" fill="none" stroke="var(--house-lion)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="28" cy="27" r="1.8" fill="var(--house-lion)"/><circle cx="36" cy="27" r="1.8" fill="var(--house-lion)"/>
+        </svg>`
+      },
+      eagle: {
+        id: `eagle`,
+        name: `青の鷹`,
+        svg: `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+          <path d="M12 8 H52 V34 C52 48 32 58 32 58 C32 58 12 48 12 34 Z" fill="var(--house-eagle-bg)" stroke="var(--house-eagle)" stroke-width="3"/>
+          <path d="M19 30 Q32 16 45 30 M24 36 L32 24 L40 36 M32 24 V44" fill="none" stroke="var(--house-eagle)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`
+      },
+      bear: {
+        id: `bear`,
+        name: `黄の羆`,
+        svg: `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+          <path d="M12 8 H52 V34 C52 48 32 58 32 58 C32 58 12 48 12 34 Z" fill="var(--house-bear-bg)" stroke="var(--house-bear)" stroke-width="3"/>
+          <circle cx="23" cy="22" r="4" fill="none" stroke="var(--house-bear)" stroke-width="2.5"/>
+          <circle cx="41" cy="22" r="4" fill="none" stroke="var(--house-bear)" stroke-width="2.5"/>
+          <circle cx="32" cy="31" r="10" fill="none" stroke="var(--house-bear)" stroke-width="2.5"/>
+          <circle cx="32" cy="33" r="2.2" fill="var(--house-bear)"/>
+        </svg>`
+      },
+      serpent: {
+        id: `serpent`,
+        name: `緑の蛇`,
+        svg: `<svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+          <path d="M12 8 H52 V34 C52 48 32 58 32 58 C32 58 12 48 12 34 Z" fill="var(--house-serpent-bg)" stroke="var(--house-serpent)" stroke-width="3"/>
+          <path d="M26 42 C20 38 44 33 38 26 C33 21 24 23 28 17 L34 15" fill="none" stroke="var(--house-serpent)" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="33" cy="17" r="1.5" fill="var(--house-serpent)"/>
+        </svg>`
+      }
+    };
+
+    // =========================================================================
+    // 2. COMPLETE QUESTION BANK (78 QUESTIONS: 28 Meiji(2) + 22 Taisho + 28 Showa)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- 第16回：明治時代(2) (28問) ---
+      {
+        id: `q16_01`, unit: `u16`, topic: `第16回・自由民権運動`,
+        prompt: `1874年、板垣退助らが国民の代表が参加する議会を開くよう政府に提出した意見書を何といいますか？`,
+        answer: `民撰議院設立建白書`,
+        reading: `みんせんぎいんせつりつけんぱくしょ`,
+        explanation: `1874年、征韓論に敗れて政府を去った板垣退助らが中心となって提出しました。一部の藩出身者だけでなく、国民の代表による議会を開くべきだと主張し、自由民権運動のきっかけとなりました。`
+      },
+      {
+        id: `q16_02`, unit: `u16`, topic: `第16回・自由民権運動`,
+        prompt: `国民が政治に参加する権利や、憲法・国会の開設を求めて全国に広がった運動を何といいますか？`,
+        answer: `自由民権運動`,
+        reading: `じゆうみんけんうんどう`,
+        explanation: `薩摩・長州などの藩閥政治に反対し、国民の権利（民権）と議会の開設を求めた運動です。士族だけでなく、豪農や一般の人々にも広く広がりました。`
+      },
+      {
+        id: `q16_03`, unit: `u16`, topic: `第16回・自由民権運動`,
+        prompt: `1881年に出された「国会開設の勅諭」では、何年に国会を開くと約束されましたか？`,
+        answer: `1890年`,
+        reading: `1890ねん（明治23年）`,
+        explanation: `自由民権運動の高まりを受け、政府は1881年に「国会開設の勅諭」を出し、1890年に国会を開くと約束しました。これを受けて、国民は政党を作って準備を始めました。`
+      },
+      {
+        id: `q16_04`, unit: `u16`, topic: `第16回・政党の誕生`,
+        prompt: `国会開設の勅諭が出された1881年、板垣退助が中心となって結成した政党は何ですか？`,
+        answer: `自由党`,
+        reading: `じゆうとう`,
+        explanation: `フランス流の急進的な民主思想を取り入れ、主に農村の豪農や士族を中心に支持を集めた日本初の本格的な政党です。`
+      },
+      {
+        id: `q16_05`, unit: `u16`, topic: `第16回・政党の誕生`,
+        prompt: `1882年、大隈重信が中心となって結成した、イギリス流の議会政治を目指す政党は何ですか？`,
+        answer: `立憲改進党`,
+        reading: `りっけんかいしんとう`,
+        explanation: `大隈重信は東京専門学校（現在の早稲田大学）を開いたことでも知られ、都市の知識人や商工業者から多くの支持を集めました。`
+      },
+      {
+        id: `q16_06`, unit: `u16`, topic: `第16回・立憲政治`,
+        prompt: `ヨーロッパ（ドイツなど）で憲法を調査し、1885年に内閣制度が始まったとき初代内閣総理大臣になった人物はだれですか？`,
+        answer: `伊藤博文`,
+        reading: `いとうひろぶみ`,
+        explanation: `伊藤博文は皇帝の力が強いドイツ（プロイセン）の憲法を手本に憲法づくりを進め、1885年に内閣制度を創設して初代の内閣総理大臣になりました。`
+      },
+      {
+        id: `q16_07`, unit: `u16`, topic: `第16回・立憲政治`,
+        prompt: `1889年（明治22年）2月11日に発布された、天皇が主権をもつアジア初の近代的な憲法は何ですか？`,
+        answer: `大日本帝国憲法`,
+        reading: `だいにっぽんていこくけんぽう`,
+        explanation: `天皇が国の主権をもち、国民は「臣民」として法律の範囲内で権利が認められました。アジアで初めての近代的な立憲政治が始まりました。`
+      },
+      {
+        id: `q16_08`, unit: `u16`, topic: `第16回・立憲政治`,
+        prompt: `1890年に開かれた第1回帝国議会は、どの2つの議院からなる二院制でしたか？`,
+        answer: `貴族院と衆議院`,
+        reading: `きぞくいん と しゅうぎいん`,
+        explanation: `貴族院は皇族や華族などから選ばれ、衆議院は選挙で選ばれました。ただし、最初の衆議院選挙権は「直接国税15円以上を納める満25歳以上の男子」だけで、国民の約1.1%でした。`
+      },
+      {
+        id: `q16_09`, unit: `u16`, topic: `第16回・条約改正`,
+        prompt: `江戸時代末期の不平等条約にあった、外国人が日本で罪を犯しても日本の法律で裁けず相手国の領事が裁く仕組みを何といいますか？`,
+        answer: `領事裁判権`,
+        reading: `りょうじさいばんけん（治外法権）`,
+        explanation: `日米修好通商条約などで認められた不平等な権利です。外国人が日本人に被害を与えても日本の裁判所で裁けないため、日本にとって大きな屈辱でした。`
+      },
+      {
+        id: `q16_10`, unit: `u16`, topic: `第16回・条約改正`,
+        prompt: `江戸時代末期の不平等条約で、「関税自主権がない」とは日本にとってどのような不利益でしたか？`,
+        answer: `外国製品にかける関税の税率を日本が自由に決められず、国内産業を十分に守れなかった`,
+        reading: `かんぜいじしゅけん の けつじょ`,
+        explanation: `外国製品にかける関税の税率を日本が自由に決められず、安い外国製品がたくさん入ってくるため、国内産業を十分に守れなかったことが大きな問題でした。`
+      },
+      {
+        id: `q16_11`, unit: `u16`, topic: `第16回・条約改正`,
+        prompt: `西洋風の社交場「鹿鳴館」を建てて欧化政策を進め、条約改正を目指したものの失敗した外務大臣はだれですか？`,
+        answer: `井上馨`,
+        reading: `いのうえかおる`,
+        explanation: `西洋と同じ文化をもつ国だと示そうとダンスパーティーを開きましたが、外国人の裁判官を日本の裁判所に入れる案などに国民が反対し、失敗しました。`
+      },
+      {
+        id: `q16_12`, unit: `u16`, topic: `第16回・条約改正`,
+        prompt: `1894年（日清戦争の直前）、イギリスとの交渉で領事裁判権の撤廃に成功した外務大臣はだれですか？`,
+        answer: `陸奥宗光`,
+        reading: `むつむねみつ`,
+        explanation: `大日本帝国憲法や帝国議会が整ったことを背景に、日英通商航海条約を結び、1899年から領事裁判権が撤廃されることになりました。`
+      },
+      {
+        id: `q16_13`, unit: `u16`, topic: `第16回・条約改正`,
+        prompt: `1911年、アメリカなどとの交渉に成功し、関税自主権を回復して完全な条約改正を成し遂げた外務大臣はだれですか？`,
+        answer: `小村寿太郎`,
+        reading: `こむらじゅたろう`,
+        explanation: `日清・日露戦争を経て日本の国際的地位が高まったことで交渉が実り、幕末から約50年かけてついに不平等条約を完全になくしました。`
+      },
+      {
+        id: `q16_14`, unit: `u16`, topic: `第16回・日清戦争`,
+        prompt: `1894年、朝鮮での甲午農民戦争をきっかけに、朝鮮の支配をめぐって日本と清が戦った戦争を何といいますか？`,
+        answer: `日清戦争`,
+        reading: `にっしんせんそう`,
+        explanation: `朝鮮半島の影響力をめぐって清と対立し開戦しました。近代的な軍備を整えていた日本が勝利しました。`
+      },
+      {
+        id: `q16_15`, unit: `u16`, topic: `第16回・日清戦争`,
+        prompt: `1895年、日清戦争の講和条約として結ばれた条約は何ですか？`,
+        answer: `下関条約`,
+        reading: `しものせきじょうやく`,
+        explanation: `日本全権の伊藤博文・陸奥宗光と清全権の李鴻章が結びました。清は朝鮮の独立を認め、遼東半島・台湾・澎湖諸島を日本に譲り、多額の賠償金を支払うことが決まりました。`
+      },
+      {
+        id: `q16_16`, unit: `u16`, topic: `第16回・日清戦争`,
+        prompt: `下関条約の直後、ロシア・フランス・ドイツの3国が日本に遼東半島を清へ返すよう圧力をかけた出来事を何といいますか？`,
+        answer: `三国干渉`,
+        reading: `さんごくかんしょう`,
+        explanation: `3か国を相手には戦えないと判断した日本は、やむなく遼東半島を返還しました。この悔しさから「臥薪嘗胆（がしんしょうたん）」を合言葉に軍備を拡大しました。`
+      },
+      {
+        id: `q16_17`, unit: `u16`, topic: `第16回・近代産業`,
+        prompt: `日清戦争の賠償金の一部を使って、1901年に福岡県に建てられた日本初の官営製鉄所は何ですか？`,
+        answer: `八幡製鉄所`,
+        reading: `やはたせいてつしょ`,
+        explanation: `石炭の産地である筑豊炭田に近く、鉄鉱石の輸入に便利な港も近い北九州に建てられ、日本の重工業発展の中心となりました。`
+      },
+      {
+        id: `q16_18`, unit: `u16`, topic: `第16回・日露戦争`,
+        prompt: `1902年、ロシアが満州や朝鮮へ南下してくるのに備えて、日本がイギリスと結んだ同盟は何ですか？`,
+        answer: `日英同盟`,
+        reading: `にちえいどうめい`,
+        explanation: `ロシアの南下を警戒する点で利害が一致したイギリスと同盟を結び、日本はロシアと戦う国際的な後ろ盾を得ました。`
+      },
+      {
+        id: `q16_19`, unit: `u16`, topic: `第16回・日露戦争`,
+        prompt: `1904年、満州や朝鮮の支配をめぐって日本がロシアと戦った戦争を何といいますか？`,
+        answer: `日露戦争`,
+        reading: `にちろせんそう`,
+        explanation: `旅順攻囲戦や奉天会戦、そして東郷平八郎率いる連合艦隊がロシアのバルチック艦隊を破った日本海海戦など、激しい戦いが繰り広げられました。`
+      },
+      {
+        id: `q16_20`, unit: `u16`, topic: `第16回・日露戦争`,
+        prompt: `日露戦争のとき、弟を思う「君死にたまふことなかれ」という詩を発表して戦争に反対した歌人はだれですか？`,
+        answer: `与謝野晶子`,
+        reading: `よさのあきこ`,
+        explanation: `戦場に送られた弟の無事を祈る気持ちから反戦の詩を詠みました。ほかにも内村鑑三や幸徳秋水らが非戦論を唱えました。`
+      },
+      {
+        id: `q16_21`, unit: `u16`, topic: `第16回・日露戦争`,
+        prompt: `1905年、アメリカ大統領ルーズベルトの仲介で結ばれた日露戦争の講和条約は何ですか？`,
+        answer: `ポーツマス条約`,
+        reading: `ぽーつますじょうやく`,
+        explanation: `日本全権は小村寿太郎。韓国での優越権や旅順・大連の租借権、樺太の南半分（北緯50度以南）を得ましたが、賠償金はなかったため不満から日比谷焼打事件が起きました。`
+      },
+      {
+        id: `q16_22`, unit: `u16`, topic: `第16回・韓国併合`,
+        prompt: `1910年、日本が韓国を自国の領土として支配下に置いた出来事を何といいますか？`,
+        answer: `韓国併合`,
+        reading: `かんこくへいごう`,
+        explanation: `日本は朝鮮総督府を置いて支配し、朝鮮の人々から土地や言葉・文化の自由を奪う厳しい統治を行いました。`
+      },
+      {
+        id: `q16_23`, unit: `u16`, topic: `第16回・産業革命`,
+        prompt: `明治時代の産業革命は、まずどの分野の工業から始まり、日清戦争のころからどの分野の工業へと発展しましたか？`,
+        answer: `軽工業（製糸・紡績）から重工業（鉄鋼・造船）へ`,
+        reading: `けいこうぎょう から じゅうこうぎょう へ`,
+        explanation: `官営模範工場の富岡製糸場など生糸・綿糸の軽工業が先に発達し、日清戦争の賠償金で作られた八幡製鉄所などをきっかけに重工業が大きく伸びました。`
+      },
+      {
+        id: `q16_24`, unit: `u16`, topic: `第16回・社会問題`,
+        prompt: `明治時代最大の公害問題とされる、栃木県の渡良瀬川流域で起こった被害は何ですか？`,
+        answer: `足尾銅山鉱毒事件`,
+        reading: `あしおどうざんこうどくじけん`,
+        explanation: `銅山から流れ出た有毒な鉱毒が渡良瀬川を汚染し、魚が死んだり、畑の作物が育たなくなったりして多くの農民が苦しみました。`
+      },
+      {
+        id: `q16_25`, unit: `u16`, topic: `第16回・社会問題`,
+        prompt: `足尾銅山鉱毒事件の被害者を救うため、国会議員を辞めて天皇に直訴するなど生涯を捧げた人物はだれですか？`,
+        answer: `田中正造`,
+        reading: `たなかしょうぞう`,
+        explanation: `帝国議会で何度も政府を追及し、1901年には明治天皇の馬車に近づいて直訴状を渡そうとするなど、住民の救済に命がけで取り組みました。`
+      },
+      {
+        id: `q16_26`, unit: `u16`, topic: `第16回・明治の科学`,
+        prompt: `ペスト菌を発見し、破傷風の治療法を確立して日本の近代医学の基礎を築いた医学者はだれですか？`,
+        answer: `北里柴三郎`,
+        reading: `きたさとしばさぶろう`,
+        explanation: `伝染病研究所を設立した「近代日本医学の父」です。同じ明治の細菌学者には、赤痢菌を発見した志賀潔や黄熱病を研究した野口英世がいます。`
+      },
+      {
+        id: `q16_27`, unit: `u16`, topic: `第16回・明治の文学`,
+        prompt: `『吾輩は猫である』や『坊っちゃん』などを書いた明治時代の代表的な小説家はだれですか？`,
+        answer: `夏目漱石`,
+        reading: `なつめそうせき`,
+        explanation: `近代化の中で悩む人間の姿を描きました。同じ頃、『舞姫』を書いた森鴎外や『たけくらべ』を書いた女性作家の樋口一葉も活躍しました。`
+      },
+      {
+        id: `q16_28`, unit: `u16`, topic: `第16回・明治の美術`,
+        prompt: `フランスで洋画を学び、明るい色づかいの『湖畔』などを描いて日本の洋画を発展させた画家はだれですか？`,
+        answer: `黒田清輝`,
+        reading: `くろだせいき`,
+        explanation: `日本に外光派の明るい油絵を広めました。一方、伝統的な日本画を守り発展させた画家には『無我』などの横山大観、彫刻家には『老猿』の高村光雲がいます。`
+      },
+
+      // --- 第17回：大正時代 (22問) ---
+      {
+        id: `q17_01`, unit: `u17`, topic: `第17回・第一次世界大戦`,
+        prompt: `1914年、オーストリアとセルビアの対立（サラエボ事件）をきっかけに、ヨーロッパを中心に始まった世界規模の戦争を何といいますか？`,
+        answer: `第一次世界大戦`,
+        reading: `だいいちじせかいたいせん`,
+        explanation: `ドイツ・オーストリアなどの「同盟国」と、イギリス・フランス・ロシア・日本・のちにアメリカなどの「連合国」が戦い、戦車や飛行機・毒ガスなどの新兵器が使われました。`
+      },
+      {
+        id: `q17_02`, unit: `u17`, topic: `第17回・第一次世界大戦`,
+        prompt: `日本はどの同盟を理由に第一次世界大戦に連合国側で参戦し、中国の山東半島や南洋諸島を占領しましたか？`,
+        answer: `日英同盟`,
+        reading: `にちえいどうめい`,
+        explanation: `1902年に結んだ日英同盟を理由にドイツへ宣戦布告し、ドイツが中国・山東半島にもっていた拠点（青島など）や太平洋のドイツ領南洋諸島を占領しました。`
+      },
+      {
+        id: `q17_03`, unit: `u17`, topic: `第17回・第一次世界大戦`,
+        prompt: `1915年、第一次世界大戦中に日本が中国（袁世凱政府）に突きつけた、山東省のドイツ権益の引き継ぎなどを求める要求を何といいますか？`,
+        answer: `二十一か条の要求`,
+        reading: `にじゅういっかじょうのようきゅう`,
+        explanation: `ヨーロッパ諸国が戦争で手一杯のすきに、日本は中国での権利を拡大しようとしました。中国の強い反発を受け、排日運動が起きる原因となりました。`
+      },
+      {
+        id: `q17_04`, unit: `u17`, topic: `第17回・第一次世界大戦`,
+        prompt: `第一次世界大戦中、ヨーロッパ向けの輸出や造船などが急増し、日本におこった空前の好景気を何といいますか？`,
+        answer: `大戦景気`,
+        reading: `たいせんけいき`,
+        explanation: `戦場となったヨーロッパから品物が届かなくなったアジア各地へ日本の商品が売れ、鉄鋼や海運業を中心に「成金（なりきん）」と呼ばれる大金持ちも生まれました。`
+      },
+      {
+        id: `q17_05`, unit: `u17`, topic: `第17回・国際情勢`,
+        prompt: `1917年、レーニンの指導により世界で最初の社会主義国（のちのソ連）が生まれた出来事を何といいますか？`,
+        answer: `ロシア革命`,
+        reading: `ろしかくめい`,
+        explanation: `戦争に苦しむ労働者や兵士が立ち上がって皇帝を倒しました。日本や欧米諸国は社会主義の広がりを警戒し、1918年にシベリア出兵を行いました。`
+      },
+      {
+        id: `q17_06`, unit: `u17`, topic: `第17回・戦後の国際協調`,
+        prompt: `1919年、第一次世界大戦の講和条約としてフランスで結ばれた条約は何ですか？`,
+        answer: `ベルサイユ条約`,
+        reading: `べるさいゆじょうやく`,
+        explanation: `ドイツにすべての植民地の放棄や巨額の賠償金などを課した条約です。この条約によって、日本は山東半島のドイツ権益と赤道以北の南洋諸島の委任統治権を引き継ぎました。`
+      },
+      {
+        id: `q17_07`, unit: `u17`, topic: `第17回・戦後の国際協調`,
+        prompt: `1920年、アメリカ大統領ウィルソンの提唱で設立された、世界初の国際平和機構を何といいますか？`,
+        answer: `国際連盟`,
+        reading: `こくさいれんめい`,
+        explanation: `本部はスイスのジュネーブに置かれ、日本は常任理事国として参加し、新渡戸稲造が事務次長を務めました。ただし提唱国のアメリカやソ連は不参加でした。`
+      },
+      {
+        id: `q17_08`, unit: `u17`, topic: `第17回・戦後の国際協調`,
+        prompt: `1921〜1922年に開かれ、海軍の主力艦の保有比率制限や日英同盟の解消などを決めた国際会議は何ですか？`,
+        answer: `ワシントン会議`,
+        reading: `わしんとんかいぎ`,
+        explanation: `アメリカ・イギリス・日本などの間で軍縮と太平洋・中国の問題が話し合われ、日本は山東半島の権益を中国に返すことも決めました。`
+      },
+      {
+        id: `q17_09`, unit: `u17`, topic: `第17回・大正デモクラシー`,
+        prompt: `大正時代に高まった、国民の意見をもとにした民主主義的な政治や自由な文化を求める風潮を何といいますか？`,
+        answer: `大正デモクラシー`,
+        reading: `たいしょうでもくらしー`,
+        explanation: `第1次世界大戦後の世界的な民主主義の流れを受け、普通選挙を求める運動や労働運動、女性解放運動などが活発になりました。`
+      },
+      {
+        id: `q17_10`, unit: `u17`, topic: `第17回・大正デモクラシー`,
+        prompt: `「民本主義」を唱え、国民の幸せのために普通選挙を実現すべきだと主張した東京帝国大学の教授はだれですか？`,
+        answer: `吉野作造`,
+        reading: `よしのさくぞう`,
+        explanation: `大日本帝国憲法のもとでも、政治の目的は一般国民の利益にあるという「民本主義」を説き、大正デモクラシーの理論的なリーダーとなりました。`
+      },
+      {
+        id: `q17_11`, unit: `u17`, topic: `第17回・大正デモクラシー`,
+        prompt: `憲法や議会政治を守り、藩閥や軍部による政治に反対して起こった政治運動を何といいますか？`,
+        answer: `護憲運動`,
+        reading: `ごけんうんどう`,
+        explanation: `1913年の第一次護憲運動では桂太郎内閣を退陣に追い込み、1924年の第二次護憲運動では政党内閣の慣習（憲政の常道）を確立しました。`
+      },
+      {
+        id: `q17_12`, unit: `u17`, topic: `第17回・社会の変化`,
+        prompt: `1918年、シベリア出兵を見越した米の買い占めなどによる米価急騰をきっかけに、富山県から全国へ広がった騒動は何ですか？`,
+        answer: `米騒動`,
+        reading: `こめそうどう`,
+        explanation: `富山県の漁村の主婦たちが米の安売りを求めて立ち上がったことがきっかけで全国に広がり、当時の寺内正毅内閣が退陣する原因となりました。`
+      },
+      {
+        id: `q17_13`, unit: `u17`, topic: `第17回・政党政治`,
+        prompt: `1918年、米騒動のあとに初の本格的な政党内閣（立憲政友会）を組織し、「平民宰相」と呼ばれた首相はだれですか？`,
+        answer: `原敬`,
+        reading: `はらたかし`,
+        explanation: `爵位（華族の身分）をもたない衆議院議員として初めて首相となり、陸軍大臣・海軍大臣・外務大臣を除く閣僚をすべて政友会員で固めました。`
+      },
+      {
+        id: `q17_14`, unit: `u17`, topic: `第17回・選挙の拡大`,
+        prompt: `1925年に加藤高明内閣のもとで成立した、満25歳以上のすべての男子に選挙権を与えた法律は何ですか？`,
+        answer: `普通選挙法`,
+        reading: `ふつうせんきょほう`,
+        explanation: `納税額による制限がなくなったことで、有権者は約300万人から約1250万人へと約4倍に増えました。ただし女性にはまだ選挙権がありませんでした。`
+      },
+      {
+        id: `q17_15`, unit: `u17`, topic: `第17回・言論統制`,
+        prompt: `1925年、普通選挙法と同時に作られ、社会主義運動や政府の仕組みを変える運動を取り締まった法律は何ですか？`,
+        answer: `治安維持法`,
+        reading: `ちあんいじほう`,
+        explanation: `普通選挙法によって社会主義思想が広がるのを恐れた政府が同時に制定しました。のちの昭和時代には一般の言論や自由な思想まで厳しく取り締まるために使われました。`
+      },
+      {
+        id: `q17_16`, unit: `u17`, topic: `第17回・社会運動`,
+        prompt: `1911年に雑誌『青鞜』を創刊し、「元始、女性は太陽であった」と述べて女性の地位向上を訴えた人物はだれですか？`,
+        answer: `平塚らいてう`,
+        reading: `ひらつからいてう`,
+        explanation: `女性自身の自立を呼びかけ、1920年には市川房枝らと「新婦人協会」を結成して、女性の政治活動の自由や婦人参政権を求める運動を進めました。`
+      },
+      {
+        id: `q17_17`, unit: `u17`, topic: `第17回・人権運動`,
+        prompt: `1922年、被差別部落の人々が差別の解消と人権の平等を求めて自ら結成した組織は何ですか？`,
+        answer: `全国水平社`,
+        reading: `ぜんこくすいへいしゃ`,
+        explanation: `京都の創立大会で「人の世に熱あれ、人間に光あれ」という「水平社宣言」を発表し、人間の尊厳と差別の撤廃を力強く訴えました。`
+      },
+      {
+        id: `q17_18`, unit: `u17`, topic: `第17回・災害`,
+        prompt: `1923年9月1日に関東地方を襲い、東京や横浜の大火災によって約10万5000人の犠牲者を出した大災害は何ですか？`,
+        answer: `関東大震災`,
+        reading: `かんとうだいしんさい`,
+        explanation: `ちょうど昼食の準備の時間帯だったため木造家屋で多くの火災が起き、大きな被害となりました。震災後、東京は近代的な都市へと復興しました。`
+      },
+      {
+        id: `q17_19`, unit: `u17`, topic: `第17回・大正のくらし`,
+        prompt: `大正時代、都市化が進む中で1925年に始まり、ニュースや音楽を家庭に届けるようになった新しい放送メディアは何ですか？`,
+        answer: `ラジオ放送`,
+        reading: `らじおほうそう`,
+        explanation: `東京・大阪・名古屋でラジオ放送が始まり、1927年には上野〜浅草間で日本初の地下鉄も開通しました。サラリーマンが増え、洋食や洋服などの大衆文化が広がりました。`
+      },
+      {
+        id: `q17_20`, unit: `u17`, topic: `第17回・大正の文化`,
+        prompt: `『羅生門』や『蜘蛛の糸』などの短編小説を書いた、大正時代を代表する作家はだれですか？`,
+        answer: `芥川龍之介`,
+        reading: `あくたがわりゅうのすけ`,
+        explanation: `人間のエゴイズムや心の動きを鋭く描きました。ほかに『友情』などを書いた白樺派の武者小路実篤も人気を集めました。`
+      },
+      {
+        id: `q17_21`, unit: `u17`, topic: `第17回・大正の文化`,
+        prompt: `子どもたちに優れた文学を届けるため、児童雑誌『赤い鳥』を創刊した人物はだれですか？`,
+        answer: `鈴木三重吉`,
+        reading: `すずきみえきち`,
+        explanation: `『赤い鳥』には芥川龍之介の『蜘蛛の糸』や北原白秋の童謡などが載り、日本の児童文学や童謡の発展に大きな役割を果たしました。`
+      },
+      {
+        id: `q17_22`, unit: `u17`, topic: `第17回・大正の文化`,
+        prompt: `『銀河鉄道の夜』や『注文の多い料理店』などを書いた岩手県出身の童話作家・詩人はだれですか？`,
+        answer: `宮沢賢治`,
+        reading: `みやざわけんじ`,
+        explanation: `農業の指導をしながら、自然や宇宙とのつながりを描いた多くの童話と詩（「雨ニモマケズ」など）を残しました。`
+      },
+
+      // --- 第18回：昭和時代 (28問) ---
+      {
+        id: `q18_01`, unit: `u18`, topic: `第18回・世界恐慌`,
+        prompt: `1929年、アメリカのニューヨーク株式市場の株価大暴落をきっかけに世界中に広がった大不況を何といいますか？`,
+        answer: `世界恐慌`,
+        reading: `せかいきょうこう`,
+        explanation: `世界中の銀行や会社が倒産し、多くの失業者があふれました。アメリカはニューディール政策で立て直しを図りました。`
+      },
+      {
+        id: `q18_02`, unit: `u18`, topic: `第18回・昭和恐慌`,
+        prompt: `世界恐慌の影響で1930年頃から日本を襲い、東北地方の冷害とも重なって農村に深刻な被害を出した不況を何といいますか？`,
+        answer: `昭和恐慌`,
+        reading: `しょうわきょうこう`,
+        explanation: `アメリカへの生糸の輸出が激減し、農産物の価格も暴落しました。生活に苦しむ農村の不満は、軍部への期待や対外進出へとつながっていきました。`
+      },
+      {
+        id: `q18_03`, unit: `u18`, topic: `第18回・ブロック経済`,
+        prompt: `世界恐慌の対策として、イギリスやフランスが自国と植民地だけで貿易を囲い込んだ経済政策を何といいますか？`,
+        answer: `ブロック経済`,
+        reading: `ぶろっくけいざい`,
+        explanation: `広い植民地をもつ国々が自国の経済圏を守ったため、植民地や資源の少ない日本・ドイツ・イタリアは反発し、武力で領土を広げる道へ向かいました。`
+      },
+      {
+        id: `q18_04`, unit: `u18`, topic: `第18回・満州事変`,
+        prompt: `1931年、日本の関東軍が柳条湖で満鉄の線路を爆破し、それを口実に満州全土を占領した事件を何といいますか？`,
+        answer: `満州事変`,
+        reading: `まんしゅうじへん`,
+        explanation: `関東軍が自ら線路を爆破して中国側の仕業だと発表し、政府の拡大しない方針を無視して満州を占領しました。`
+      },
+      {
+        id: `q18_05`, unit: `u18`, topic: `第18回・満州事変`,
+        prompt: `1932年、日本が満州に建て、清の最後の皇帝・溥儀を執政（のち皇帝）にした国を何といいますか？`,
+        answer: `満州国`,
+        reading: `まんしゅうこく`,
+        explanation: `建前上は独立国でしたが、実際には日本軍と日本の役人が政治や経済の実権を握っていました。`
+      },
+      {
+        id: `q18_06`, unit: `u18`, topic: `第18回・国際連盟脱退`,
+        prompt: `満州事変を調査するために国際連盟が派遣し、満州国を認めない報告書を出した調査団は何ですか？`,
+        answer: `リットン調査団`,
+        reading: `りっとんちょうさだん`,
+        explanation: `この報告書が国際連盟で賛成多数で採択されると、日本はそれに抗議して1933年に国際連盟を脱退し、国際社会で孤立していきました。`
+      },
+      {
+        id: `q18_07`, unit: `u18`, topic: `第18回・軍部の台頭`,
+        prompt: `1932年5月15日、海軍の青年将校らが犬養毅首相を暗殺し、約8年間続いた政党政治が終わった事件は何ですか？`,
+        answer: `五・一五事件`,
+        reading: `ご・いちごじけん`,
+        explanation: `「話せばわかる」と説得しようとした犬養毅首相が「問答無用」と撃たれました。この事件以降、軍人が首相となることが多くなりました。`
+      },
+      {
+        id: `q18_08`, unit: `u18`, topic: `第18回・軍部の台頭`,
+        prompt: `1936年2月26日、陸軍の青年将校らが部隊を率いて首相官邸などを襲撃し、軍部の発言力がさらに強まった事件は何ですか？`,
+        answer: `二・二六事件`,
+        reading: `に・にろくじけん`,
+        explanation: `大雪の東京で大臣らが襲撃されました。反乱自体は鎮圧されましたが、これをきっかけに軍部の政治への圧力が決定的になりました。`
+      },
+      {
+        id: `q18_09`, unit: `u18`, topic: `第18回・日中戦争`,
+        prompt: `1937年7月、北京郊外の盧溝橋での衝突をきっかけに始まった、日本と中国の全面的な戦争を何といいますか？`,
+        answer: `日中戦争`,
+        reading: `にっちゅうせんそう`,
+        explanation: `日本軍は首都の南京などを占領しましたが、中国側も国民政府と共産党が協力して抗日民族統一戦線を作り、戦争は泥沼の長期戦になりました。`
+      },
+      {
+        id: `q18_10`, unit: `u18`, topic: `第18回・戦時体制`,
+        prompt: `1938年、政府が議会の承認なしに物資や労働力、言論などを戦争のために動員できるようにした法律は何ですか？`,
+        answer: `国家総動員法`,
+        reading: `こっかそうどういんほう`,
+        explanation: `国民のくらしや産業のすべてを戦争に集中させる法律です。議会が法律を作らなくても政府の命令だけで統制できるようになりました。`
+      },
+      {
+        id: `q18_11`, unit: `u18`, topic: `第18回・戦時体制`,
+        prompt: `1940年、すべての政党を解散させて作られた、戦争に協力するための政治組織は何ですか？`,
+        answer: `大政翼賛会`,
+        reading: `たいせいよくさんかい`,
+        explanation: `近衛文麿内閣のもとで作られ、政党政治は完全に消滅しました。同じ1940年に日本はドイツ・イタリアと「日独伊三国同盟」を結びました。`
+      },
+      {
+        id: `q18_12`, unit: `u18`, topic: `第18回・太平洋戦争`,
+        prompt: `1941年12月8日、日本軍がハワイの真珠湾を奇襲攻撃して始まった、アメリカ・イギリスなどとの戦争を何といいますか？`,
+        answer: `太平洋戦争`,
+        reading: `たいへいようせんそう`,
+        explanation: `石油などの資源を求めて東南アジアへ進出した日本は、アメリカなどと対立し、真珠湾攻撃によって第二次世界大戦の一部である太平洋戦争が始まりました。`
+      },
+      {
+        id: `q18_13`, unit: `u18`, topic: `第18回・太平洋戦争`,
+        prompt: `1942年6月、日本海軍が主力空母4隻を失い、太平洋戦争で日本軍が劣勢になる大きな転換点となった海戦は何ですか？`,
+        answer: `ミッドウェー海戦`,
+        reading: `みっどうぇーかいせん`,
+        explanation: `序盤は東南アジア各地を占領して優勢だった日本軍ですが、この海戦の敗北を境に、圧倒的な工業力をもつアメリカ軍に押し返されるようになりました。`
+      },
+      {
+        id: `q18_14`, unit: `u18`, topic: `第18回・戦時下のくらし`,
+        prompt: `戦時中、空襲から子どもたちを守るため、都市の小学生が親元を離れて農村のお寺や旅館などで集団生活を送ったことを何といいますか？`,
+        answer: `学童疎開`,
+        reading: `がくどうそかい`,
+        explanation: `食糧不足で配給制となり、お寺の鐘や鍋まで金属類が供出される中、都市の小学生は疎開先へ送り出され、中学生以上は軍需工場への勤労動員に出ました。`
+      },
+      {
+        id: `q18_15`, unit: `u18`, topic: `第18回・戦争の被害`,
+        prompt: `1945年3月10日、アメリカ軍のB29爆撃機による焼夷弾攻撃で、東京の下町を中心に約10万人が亡くなった空襲を何といいますか？`,
+        answer: `東京大空襲`,
+        reading: `とうきょうだいくうしゅう`,
+        explanation: `木造住宅の多い下町が一夜にして焼き払われ、大阪・名古屋・福岡など全国の主要都市も次々と空襲の被害を受けました。`
+      },
+      {
+        id: `q18_16`, unit: `u18`, topic: `第18回・戦争の被害`,
+        prompt: `1945年3月〜6月、日本で唯一一般住民を巻き込む激しい地上戦となり、多くの県民が犠牲となった戦いを何といいますか？`,
+        answer: `沖縄戦`,
+        reading: `おきなわせん`,
+        explanation: `「ひめゆり学徒隊」など女学生や中学生も看護や戦場に動員され、沖縄県民の約4人に1人が命を落とす悲劇となりました。`
+      },
+      {
+        id: `q18_17`, unit: `u18`, topic: `第18回・戦争の被害`,
+        prompt: `1945年8月6日と8月9日に、アメリカ軍によって原子爆弾が投下された日本の2つの都市はどこですか？`,
+        answer: `広島（8月6日）と長崎（8月9日）`,
+        reading: `ひろしま と ながさき`,
+        explanation: `一瞬で数十万人もの尊い命が奪われ、生き残った人々も放射能による原爆症に長く苦しむことになりました。日本は世界で唯一の戦争被爆国です。`
+      },
+      {
+        id: `q18_18`, unit: `u18`, topic: `第18回・終戦`,
+        prompt: `1945年7月にアメリカ・イギリス・中国が日本に無条件降伏を求め、8月15日に日本が受け入れて終戦となった宣言は何ですか？`,
+        answer: `ポツダム宣言`,
+        reading: `ぽつだむせんげん`,
+        explanation: `8月14日にポツダム宣言の受諾を決め、8月15日正午に昭和天皇のラジオ放送（玉音放送）によって国民に戦争の終わりが伝えられました。`
+      },
+      {
+        id: `q18_19`, unit: `u18`, topic: `第18回・戦後の占領`,
+        prompt: `戦後、マッカーサーを最高司令官として日本を占領し、日本政府を通じて間接統治を行った連合国軍総司令部をアルファベット3文字で何といいますか？`,
+        answer: `GHQ`,
+        reading: `じーえいちきゅー`,
+        explanation: `GHQは日本の軍隊を解体（非軍事化）し、再び戦争を起こさない民主的な国に作り変えるため、さまざまな民主化改革を指令しました。`
+      },
+      {
+        id: `q18_20`, unit: `u18`, topic: `第18回・民主化改革`,
+        prompt: `GHQによる三大経済民主化改革は、「財閥解体」「労働改革」と、地主から農地を買い上げ小作人に売って自作農を増やした何ですか？`,
+        answer: `農地改革`,
+        reading: `のうちかいかく`,
+        explanation: `財閥解体・農地改革・労働改革（労働三法の制定）に加え、満20歳以上の男女すべてへの選挙権（婦人参政権）や、6・3・3・4制の教育改革も行われました。`
+      },
+      {
+        id: `q18_21`, unit: `u18`, topic: `第18回・日本国憲法`,
+        prompt: `1946年11月3日に公布され、翌1947年5月3日に施行された日本国憲法の「3つの基本原則」をすべて挙げてください。`,
+        answer: `国民主権・基本的人権の尊重・平和主義`,
+        reading: `こくみんしゅけん・きほんてきじんけんのそんちょう・へいわしゅぎ`,
+        explanation: `主権が天皇から国民へと移り、すべての人に生まれながらの権利が保障され、戦争を放棄する平和主義が定められました。`
+      },
+      {
+        id: `q18_22`, unit: `u18`, topic: `第18回・冷戦と日本`,
+        prompt: `1950年に朝鮮半島で始まり、日本に「特需景気」をもたらすとともに、警察予備隊（のちの自衛隊）が創設されるきっかけとなった戦争は何ですか？`,
+        answer: `朝鮮戦争`,
+        reading: `ちょうせんせんそう`,
+        explanation: `アメリカとソ連の「冷戦」が激しくなる中で起こりました。アメリカ軍の物資を日本で作ったことで日本の産業が急速に回復し、GHQの政策も変わりました。`
+      },
+      {
+        id: `q18_23`, unit: `u18`, topic: `第18回・独立の回復`,
+        prompt: `1951年、吉田茂首相らが調印し、翌1952年の発効によって日本が主権・独立を回復した条約は何ですか？`,
+        answer: `サンフランシスコ平和条約`,
+        reading: `さんふらんしすこへいわじょうやく`,
+        explanation: `48か国と結び独立を回復しました（ソ連や中国などは不参加）。同時にアメリカ軍が日本に駐留し続ける「日米安全保障条約」も結ばれました。`
+      },
+      {
+        id: `q18_24`, unit: `u18`, topic: `第18回・国際復帰`,
+        prompt: `1956年、日ソ共同宣言によってソ連との国交を回復した日本が、同年に加盟して国際社会への完全復帰を果たした機関は何ですか？`,
+        answer: `国際連合`,
+        reading: `こくさいれんごう（国連）`,
+        explanation: `ソ連との国交回復によりソ連の反対がなくなり、1956年12月に80番目の加盟国として国際連合に加盟することが認められました。`
+      },
+      {
+        id: `q18_25`, unit: `u18`, topic: `第18回・経済発展`,
+        prompt: `1955年頃から1973年頃まで続いた、日本の経済が急速に伸び、白黒テレビ・電気洗濯機・電気冷蔵庫が「三種の神器」と呼ばれた時期を何といいますか？`,
+        answer: `高度経済成長`,
+        reading: `こうどけいざいせいちょう`,
+        explanation: `重化学工業が大きく発達し、国民の生活が豊かになりました。1960年代後半にはカラーテレビ・クーラー・自動車が「新三種の神器（3C）」と呼ばれました。`
+      },
+      {
+        id: `q18_26`, unit: `u18`, topic: `第18回・高度経済成長`,
+        prompt: `高度経済成長の象徴として、1964年にアジアで初めて開催された国際的なスポーツの祭典と、同年に開業した高速鉄道は何ですか？`,
+        answer: `東京オリンピックと東海道新幹線`,
+        reading: `とうきょうおりんぴっく と とうかいどうしんかんせん`,
+        explanation: `東京〜新大阪を結ぶ新幹線や高速道路が整備され、世界に日本の復興をアピールしました。1970年には大阪で「日本万国博覧会（大阪万博）」が開かれました。`
+      },
+      {
+        id: `q18_27`, unit: `u18`, topic: `第18回・公害問題`,
+        prompt: `高度経済成長の裏で深刻化した「四大公害病」を4つすべて挙げてください。`,
+        answer: `水俣病・新潟水俣病・イタイイタイ病・四日市ぜんそく`,
+        reading: `みなまたびょう・にいがたみなまたびょう・いたいいたいびょう・よっかいちぜんそく`,
+        explanation: `工場の排水や排煙によって住民が重い病気に苦しみました。被害者の訴えや裁判をきっかけに公害対策基本法や1971年の環境庁の発足につながりました。`
+      },
+      {
+        id: `q18_28`, unit: `u18`, topic: `第18回・高度成長の終わり`,
+        prompt: `1972年の沖縄返還や日中共同声明に続き、1973年に中東の戦争をきっかけに原油価格が急騰し、高度経済成長が終わる契機となった出来事は何ですか？`,
+        answer: `石油危機（オイルショック）`,
+        reading: `せきゆきき（おいるしょっく）`,
+        explanation: `石油を輸入に頼っていた日本は物価が急上昇し、トイレットペーパーの買いだめ騒ぎなどが起きました。その後、日本は省エネルギー技術を発展させました。`
+      }
+    ];
+
+    // =========================================================================
+    // 3. SECRET TRIVIA CARDS (12 CARDS: 4 Meiji, 4 Taisho, 4 Showa)
+    // =========================================================================
+    const TRIVIA_CARDS = [
+      {
+        id: `t_m1`, era: `meiji`, eraLabel: `明治時代`,
+        title: `大雪の日の憲法発布と提灯行列`,
+        conditionLabel: `初回プレイで3問以上正解すると解放`,
+        body: `1889年2月11日に大日本帝国憲法が発布された日、東京は大雪でした。それでも日本の新しい出発を祝おうと、全国でお祭りや提灯行列が行われ、人々が大いに盛り上がったと伝えられています。`
+      },
+      {
+        id: `t_m2`, era: `meiji`, eraLabel: `明治時代`,
+        title: `鹿鳴館のドレスと西洋マナー`,
+        conditionLabel: `第16回：明治時代(2)をクリアすると解放`,
+        body: `不平等条約を直すため、外務大臣の井上馨は1883年に「鹿鳴館」を建て、毎晩のように外国の外交官を招いて舞踏会を開きました。日本の女性たちも洋装のドレスを着て、ワルツや英語の会話に励みました。`
+      },
+      {
+        id: `t_m3`, era: `meiji`, eraLabel: `明治時代`,
+        title: `八幡製鉄所を支えた海のルート`,
+        conditionLabel: `連続5問正解（コンボ）を達成すると解放`,
+        body: `1901年に動き始めた八幡製鉄所は、地元の筑豊炭田から良質な石炭を、そして船で中国の大冶（だいや）鉄山などから鉄鉱石を運びやすい北九州の洞海湾沿いに作られました。日本の産業革命を陰で支えた立地でした。`
+      },
+      {
+        id: `t_m4`, era: `meiji`, eraLabel: `明治時代`,
+        title: `お札の顔になった明治の偉人たち`,
+        conditionLabel: `第16回を初見正答率80%以上でクリアすると解放`,
+        body: `日本の千円札には、これまで夏目漱石（明治の文豪）、野口英世（明治〜大正の医学者）、そして2024年からは北里柴三郎（近代日本医学の父）と、明治時代に活躍した人物が続けて描かれています。`
+      },
+      {
+        id: `t_t1`, era: `taisho`, eraLabel: `大正時代`,
+        title: `大正時代に広まった「三大洋食」`,
+        conditionLabel: `獲得累計ポイントが100PTに達すると解放`,
+        body: `大正時代には、それまで高級だった西洋料理が日本の家庭や食堂向けにアレンジされ、「カレーライス・コロッケ・とんかつ」が三大洋食として大人気になりました。今のおなじみの味はここから広まりました。`
+      },
+      {
+        id: `t_t2`, era: `taisho`, eraLabel: `大正時代`,
+        title: `「JOAK」日本初のラジオ放送`,
+        conditionLabel: `第17回：大正時代をクリアすると解放`,
+        body: `1925年3月22日、東京放送局から「ア、ア、聞こえますか。JOAK、JOAK、こちらは東京放送局であります」という第一声が流れました。当時ラジオ受信機はとても高価で、人々は電気屋さんの店先に集まって聞きました。`
+      },
+      {
+        id: `t_t3`, era: `taisho`, eraLabel: `大正時代`,
+        title: `東洋初の地下鉄・銀座線`,
+        conditionLabel: `累計20問以上正解すると解放`,
+        body: `昭和に変わったばかりの1927年（計画や工事は大正末期）、東京の上野〜浅草間約2.2kmに、アジアで初めての地下鉄（現在の東京メトロ銀座線）が開通しました。当時の運賃は10銭で、珍しい地下の電車に大行列ができました。`
+      },
+      {
+        id: `t_t4`, era: `taisho`, eraLabel: `大正時代`,
+        title: `国際連盟と新渡戸稲造の『武士道』`,
+        conditionLabel: `第17回を初見正答率80%以上でクリアすると解放`,
+        body: `国際連盟の事務次長として世界平和に尽くした新渡戸稲造は、英語で日本の道徳を紹介する本『武士道』を書いたことでも有名です。「私は太平洋の橋になりたい」と語り、かつて五千円札の肖像にも選ばれました。`
+      },
+      {
+        id: `t_s1`, era: `showa`, eraLabel: `昭和時代`,
+        title: `昭和初期の「1円」の価値って？`,
+        conditionLabel: `獲得累計ポイントが250PTに達すると解放`,
+        body: `昭和恐慌のころ、大学を卒業した会社員の初任給は月に約60〜70円、もりそば1杯が10銭（0.1円）ほどでした。今と比べると1円の重みがまったく違い、農村では娘が工場に働きに出るほど厳しい生活が続きました。`
+      },
+      {
+        id: `t_s2`, era: `showa`, eraLabel: `昭和時代`,
+        title: `お寺や旅館で過ごした学童疎開`,
+        conditionLabel: `第18回：昭和時代をクリアすると解放`,
+        body: `太平洋戦争の末期、東京や大阪などの小学3〜6年生約40万人以上が、家族と離れて農村のお寺や旅館に集団で疎開しました。今の5年生と同じくらいの子どもたちが、お腹をすかせながらお家の人の無事を祈っていました。`
+      },
+      {
+        id: `t_s3`, era: `showa`, eraLabel: `昭和時代`,
+        title: `1964年東京五輪と「ピクトグラム」`,
+        conditionLabel: `第18回を初見正答率80%以上でクリアすると解放`,
+        body: `1964年の東京オリンピックでは、日本語が読めない世界中の選手や観客にも競技やトイレの場所が一目でわかるように、絵文字「ピクトグラム」が日本のデザイナーたちによって本格的に作られ、世界中に広まりました。`
+      },
+      {
+        id: `t_s4`, era: `showa`, eraLabel: `昭和時代`,
+        title: `夢の超特急・0系新幹線の誕生`,
+        conditionLabel: `「第16〜18回：全範囲まとめ」をクリアすると解放`,
+        body: `1964年10月1日に開業した東海道新幹線は、当時世界最高速の時速210kmで東京〜新大阪を結びました。それまで約6時間半かかっていた道のりが4時間（のちに3時間10分）になり、世界中から「奇跡の技術」と驚かれました。`
+      }
+    ];
+
+    // =========================================================================
+    // 4. PERSISTED STATE & SESSION STATE
+    // =========================================================================
+    const DEFAULT_STATE = {
+      selectedHouse: `lion`,
+      selectedUnit: `u16`,
+      housePoints: { lion: 0, eagle: 0, bear: 0, serpent: 0 },
+      totalAnswered: 0,
+      bestCombo: 0,
+      unitStats: {
+        u16: { cleared: false, bestRate: 0 },
+        u17: { cleared: false, bestRate: 0 },
+        u18: { cleared: false, bestRate: 0 },
+        all: { cleared: false, bestRate: 0 }
+      },
+      unlockedTrivia: [],
+      activeSession: null
+    };
+
+    let appState = cloneObj(DEFAULT_STATE);
+    let currentView = `home`;
+    let triviaFilter = `all`;
+    let lastNewlyUnlocked = [];
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS.find(function(q) { return q.id === id; }) || null;
+    }
+
+    function getUnitQuestions(unitKey) {
+      if (unitKey === `all`) return QUESTIONS.slice();
+      return QUESTIONS.filter(function(q) { return q.unit === unitKey; });
+    }
+
+    function getUnitTitle(unitKey) {
+      if (unitKey === `u16`) return `第16回：明治時代(2)`;
+      if (unitKey === `u17`) return `第17回：大正時代`;
+      if (unitKey === `u18`) return `第18回：昭和時代`;
+      return `第16〜18回：全範囲まとめ`;
+    }
+
+    function getRankName(totalPts) {
+      if (totalPts >= 600) return `歴史大魔導士`;
+      if (totalPts >= 350) return `歴史賢者`;
+      if (totalPts >= 150) return `歴史上級魔導士`;
+      return `歴史見習い`;
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneObj(DEFAULT_STATE), saved);
+            if (!appState.housePoints) appState.housePoints = cloneObj(DEFAULT_STATE.housePoints);
+            if (!appState.unitStats) appState.unitStats = cloneObj(DEFAULT_STATE.unitStats);
+            if (!Array.isArray(appState.unlockedTrivia)) appState.unlockedTrivia = [];
+          }
+        }
+      } catch (e) {
+        // Fallback safely to default state
+      }
+    }
+
+    async function savePersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence write error gracefully
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & UI RENDERING
+    // =========================================================================
+    function navigateTo(viewName) {
+      currentView = viewName;
+      const views = [`home`, `quiz`, `result`, `trivia`];
+      views.forEach(function(v) {
+        const el = document.getElementById(`view-` + v);
+        if (el) {
+          if (v === viewName) el.classList.remove(`hidden`);
+          else el.classList.add(`hidden`);
+        }
+      });
+
+      const homeNav = document.getElementById(`nav-home-btn`);
+      const triviaNav = document.getElementById(`nav-trivia-btn`);
+      if (homeNav) homeNav.classList.toggle(`active`, viewName === `home`);
+      if (triviaNav) triviaNav.classList.toggle(`active`, viewName === `trivia`);
+
+      if (viewName === `home`) renderHome();
+      if (viewName === `trivia`) renderTrivia();
+      refreshIcons();
+    }
+
+    function refreshIcons() {
+      if (typeof window.lucide !== `undefined` && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderTopBar() {
+      const house = HOUSES[appState.selectedHouse] || HOUSES.lion;
+      const crestEl = document.getElementById(`topbar-crest`);
+      if (crestEl) crestEl.innerHTML = house.svg;
+
+      const houseBadge = document.getElementById(`topbar-house-badge`);
+      if (houseBadge) houseBadge.innerHTML = `寮: <strong>` + house.name + `</strong>`;
+
+      const pts = appState.housePoints[house.id] || 0;
+      const ptsEl = document.getElementById(`topbar-points`);
+      if (ptsEl) ptsEl.textContent = pts + ` PT`;
+
+      const rankEl = document.getElementById(`topbar-rank`);
+      if (rankEl) rankEl.textContent = getRankName(pts);
+
+      const triviaCountEl = document.getElementById(`topbar-trivia-count`);
+      if (triviaCountEl) triviaCountEl.textContent = appState.unlockedTrivia.length + `/` + TRIVIA_CARDS.length;
+    }
+
+    function renderHome() {
+      renderTopBar();
+
+      // House cards & crests
+      Object.keys(HOUSES).forEach(function(hKey) {
+        const crestSlot = document.getElementById(`crest-` + hKey);
+        if (crestSlot && !crestSlot.innerHTML) {
+          crestSlot.innerHTML = HOUSES[hKey].svg;
+        }
+        const card = document.querySelector(`.house-card[data-house="` + hKey + `"]`);
+        const mark = document.getElementById(`house-mark-` + hKey);
+        const isSel = appState.selectedHouse === hKey;
+        if (card) card.classList.toggle(`selected`, isSel);
+        if (mark) mark.textContent = isSel ? `選択中` : ``;
+      });
+
+      // Unit cards
+      [`u16`, `u17`, `u18`, `all`].forEach(function(uKey) {
+        const card = document.querySelector(`.unit-card[data-unit="` + uKey + `"]`);
+        if (card) card.classList.toggle(`selected`, appState.selectedUnit === uKey);
+
+        const stEl = document.getElementById(`unit-status-` + uKey);
+        const st = appState.unitStats[uKey];
+        if (stEl && st) {
+          if (st.cleared) {
+            stEl.textContent = `クリア済（最高 ` + st.bestRate + `%）`;
+          } else {
+            stEl.textContent = `未挑戦`;
+          }
+        }
+      });
+
+      // Standings bars
+      const maxVal = Math.max(100, appState.housePoints.lion, appState.housePoints.eagle, appState.housePoints.bear, appState.housePoints.serpent);
+      Object.keys(HOUSES).forEach(function(hKey) {
+        const pts = appState.housePoints[hKey] || 0;
+        const ptsLabel = document.getElementById(`pts-` + hKey);
+        const bar = document.getElementById(`bar-` + hKey);
+        if (ptsLabel) ptsLabel.textContent = pts + ` PT`;
+        if (bar) bar.style.width = Math.min(100, Math.round((pts / maxVal) * 100)) + `%`;
+      });
+
+      // Resume banner
+      const resumeBanner = document.getElementById(`resume-banner`);
+      const resumeDesc = document.getElementById(`resume-banner-desc`);
+      if (resumeBanner && resumeDesc) {
+        if (appState.activeSession && Array.isArray(appState.activeSession.queue) && appState.activeSession.queue.length > 0) {
+          resumeBanner.classList.remove(`hidden`);
+          const s = appState.activeSession;
+          const phaseTxt = s.inRetryPhase ? `復習の陣（残り` + s.queue.length + `問）` : `本戦（残り` + s.queue.length + `問）`;
+          resumeDesc.textContent = `途中の修業記録があります：「` + getUnitTitle(s.unit) + `」— ` + phaseTxt;
+        } else {
+          resumeBanner.classList.add(`hidden`);
+        }
+      }
+    }
+
+    function selectHouse(houseKey) {
+      if (!HOUSES[houseKey]) return;
+      appState.selectedHouse = houseKey;
+      renderHome();
+      savePersistedState();
+    }
+
+    function selectUnit(unitKey) {
+      appState.selectedUnit = unitKey;
+      renderHome();
+      savePersistedState();
+    }
+
+    // =========================================================================
+    // 6. QUIZ ENGINE & SPACED REPETITION QUEUE
+    // =========================================================================
+    function startQuiz() {
+      const list = getUnitQuestions(appState.selectedUnit);
+      const ids = list.map(function(q) { return q.id; });
+      appState.activeSession = {
+        unit: appState.selectedUnit,
+        house: appState.selectedHouse,
+        totalCount: ids.length,
+        queue: ids,
+        retryQueue: [],
+        firstTryCorrectIds: [],
+        hadWrongIds: [],
+        inRetryPhase: false,
+        answeredCount: 0,
+        combo: 0,
+        bestSessionCombo: 0,
+        earnedPts: 0,
+        revealed: false
+      };
+      savePersistedState();
+      navigateTo(`quiz`);
+      renderQuizQuestion();
+    }
+
+    function resumeSavedSession() {
+      if (!appState.activeSession || !appState.activeSession.queue || appState.activeSession.queue.length === 0) {
+        startQuiz();
+        return;
+      }
+      navigateTo(`quiz`);
+      renderQuizQuestion();
+    }
+
+    function discardSavedSession() {
+      appState.activeSession = null;
+      savePersistedState();
+      renderHome();
+    }
+
+    function pauseAndGoHome() {
+      savePersistedState();
+      navigateTo(`home`);
+    }
+
+    function renderQuizQuestion() {
+      const s = appState.activeSession;
+      if (!s || s.queue.length === 0) {
+        finishQuizSession();
+        return;
+      }
+
+      const currentId = s.queue[0];
+      const q = getQuestionById(currentId);
+      if (!q) {
+        s.queue.shift();
+        renderQuizQuestion();
+        return;
+      }
+
+      renderTopBar();
+
+      const unitLabel = document.getElementById(`quiz-unit-label`);
+      if (unitLabel) unitLabel.textContent = getUnitTitle(s.unit);
+
+      const phaseLabel = document.getElementById(`quiz-phase-label`);
+      const progressText = document.getElementById(`quiz-progress-text`);
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+
+      if (!s.inRetryPhase) {
+        const doneMain = s.totalCount - s.queue.length;
+        const currentNum = doneMain + 1;
+        if (phaseLabel) phaseLabel.textContent = `本戦の進行`;
+        if (progressText) progressText.textContent = currentNum + ` / ` + s.totalCount + ` 問`;
+        if (progressFill) progressFill.style.width = Math.round((doneMain / s.totalCount) * 100) + `%`;
+      } else {
+        if (phaseLabel) phaseLabel.textContent = `復習の陣（再出題）`;
+        if (progressText) progressText.textContent = `残り ` + s.queue.length + ` 問`;
+        if (progressFill) progressFill.style.width = `100%`;
+      }
+
+      const retryCountEl = document.getElementById(`quiz-retry-count`);
+      if (retryCountEl) {
+        const remainingRetries = s.inRetryPhase ? s.queue.length : s.retryQueue.length;
+        retryCountEl.textContent = remainingRetries + `問`;
+      }
+
+      const comboEl = document.getElementById(`quiz-combo-count`);
+      if (comboEl) comboEl.textContent = s.combo + `連続`;
+
+      const topicBadge = document.getElementById(`q-topic-badge`);
+      if (topicBadge) topicBadge.textContent = q.topic;
+
+      const retryBadge = document.getElementById(`q-retry-badge`);
+      if (retryBadge) {
+        if (s.inRetryPhase || s.hadWrongIds.indexOf(q.id) !== -1) {
+          retryBadge.classList.remove(`hidden`);
+        } else {
+          retryBadge.classList.add(`hidden`);
+        }
+      }
+
+      const promptEl = document.getElementById(`q-prompt-text`);
+      if (promptEl) promptEl.textContent = q.prompt;
+
+      const answerEl = document.getElementById(`q-answer-text`);
+      const readingEl = document.getElementById(`q-reading-text`);
+      const expEl = document.getElementById(`q-explanation-text`);
+      if (answerEl) answerEl.textContent = q.answer;
+      if (readingEl) readingEl.textContent = q.reading ? `（読み・補足：` + q.reading + `）` : ``;
+      if (expEl) expEl.textContent = q.explanation;
+
+      const revealArea = document.getElementById(`quiz-reveal-area`);
+      const answerArea = document.getElementById(`quiz-answer-area`);
+      if (revealArea && answerArea) {
+        if (s.revealed) {
+          revealArea.classList.add(`hidden`);
+          answerArea.classList.remove(`hidden`);
+        } else {
+          revealArea.classList.remove(`hidden`);
+          answerArea.classList.add(`hidden`);
+        }
+      }
+
+      const toastSlot = document.getElementById(`quiz-toast-slot`);
+      if (toastSlot) toastSlot.innerHTML = ``;
+
+      refreshIcons();
+    }
+
+    function revealAnswer() {
+      const s = appState.activeSession;
+      if (!s) return;
+      s.revealed = true;
+
+      const frame = document.getElementById(`quiz-card-frame`);
+      if (frame) {
+        frame.classList.remove(`glow-flash`);
+        void frame.offsetWidth;
+        frame.classList.add(`glow-flash`);
+      }
+
+      const revealArea = document.getElementById(`quiz-reveal-area`);
+      const answerArea = document.getElementById(`quiz-answer-area`);
+      if (revealArea) revealArea.classList.add(`hidden`);
+      if (answerArea) answerArea.classList.remove(`hidden`);
+      savePersistedState();
+    }
+
+    function showToast(msg) {
+      const toastSlot = document.getElementById(`quiz-toast-slot`);
+      if (toastSlot) {
+        toastSlot.innerHTML = `<span class="point-toast">` + msg + `</span>`;
+      }
+    }
+
+    function markCorrect() {
+      const s = appState.activeSession;
+      if (!s || s.queue.length === 0) return;
+
+      const qId = s.queue.shift();
+      s.revealed = false;
+      s.combo += 1;
+      if (s.combo > s.bestSessionCombo) s.bestSessionCombo = s.combo;
+      if (s.combo > appState.bestCombo) appState.bestCombo = s.combo;
+
+      const isFirstTry = !s.inRetryPhase && s.hadWrongIds.indexOf(qId) === -1;
+      if (isFirstTry && s.firstTryCorrectIds.indexOf(qId) === -1) {
+        s.firstTryCorrectIds.push(qId);
+      }
+
+      const comboBonus = s.combo >= 5 ? 5 : (s.combo >= 3 ? 2 : 0);
+      const ptsGain = (isFirstTry ? 10 : 5) + comboBonus;
+      s.earnedPts += ptsGain;
+
+      const activeHouse = appState.selectedHouse || `lion`;
+      appState.housePoints[activeHouse] = (appState.housePoints[activeHouse] || 0) + ptsGain;
+      appState.totalAnswered += 1;
+
+      checkLiveTriviaUnlocks();
+
+      // Advance to retry phase if main queue is empty
+      if (s.queue.length === 0 && s.retryQueue.length > 0) {
+        s.queue = s.retryQueue.slice();
+        s.retryQueue = [];
+        s.inRetryPhase = true;
+      }
+
+      savePersistedState();
+
+      if (s.queue.length === 0) {
+        finishQuizSession();
+      } else {
+        renderQuizQuestion();
+        showToast(`+` + ptsGain + ` PT 獲得！（` + s.combo + `連続正解）`);
+      }
+    }
+
+    function markWrong() {
+      const s = appState.activeSession;
+      if (!s || s.queue.length === 0) return;
+
+      const qId = s.queue.shift();
+      s.revealed = false;
+      s.combo = 0;
+
+      if (s.hadWrongIds.indexOf(qId) === -1) {
+        s.hadWrongIds.push(qId);
+      }
+
+      // If already in retry phase, put at the back of queue; otherwise add to retryQueue
+      if (s.inRetryPhase) {
+        s.queue.push(qId);
+      } else {
+        s.retryQueue.push(qId);
+      }
+
+      if (s.queue.length === 0 && s.retryQueue.length > 0) {
+        s.queue = s.retryQueue.slice();
+        s.retryQueue = [];
+        s.inRetryPhase = true;
+      }
+
+      savePersistedState();
+      renderQuizQuestion();
+      showToast(`復習の陣に追加しました。あとでもう一度挑戦しよう！`);
+    }
+
+    // =========================================================================
+    // 7. COMPLETION, RANKING & TRIVIA UNLOCKING
+    // =========================================================================
+    function unlockTriviaCard(cardId) {
+      if (appState.unlockedTrivia.indexOf(cardId) === -1) {
+        appState.unlockedTrivia.push(cardId);
+        lastNewlyUnlocked.push(cardId);
+      }
+    }
+
+    function checkLiveTriviaUnlocks() {
+      const totalPts = appState.housePoints[appState.selectedHouse] || 0;
+      if (appState.totalAnswered >= 3) unlockTriviaCard(`t_m1`);
+      if (appState.bestCombo >= 5) unlockTriviaCard(`t_m3`);
+      if (totalPts >= 100) unlockTriviaCard(`t_t1`);
+      if (appState.totalAnswered >= 20) unlockTriviaCard(`t_t3`);
+      if (totalPts >= 250) unlockTriviaCard(`t_s1`);
+    }
+
+    function finishQuizSession() {
+      const s = appState.activeSession;
+      if (!s) {
+        navigateTo(`home`);
+        return;
+      }
+
+      lastNewlyUnlocked = [];
+      checkLiveTriviaUnlocks();
+
+      const totalQ = s.totalCount;
+      const firstCorrect = s.firstTryCorrectIds.length;
+      const rate = totalQ > 0 ? Math.round((firstCorrect / totalQ) * 100) : 100;
+      const retryFixed = s.hadWrongIds.length;
+
+      // Record unit stats
+      const prevStat = appState.unitStats[s.unit] || { cleared: false, bestRate: 0 };
+      appState.unitStats[s.unit] = {
+        cleared: true,
+        bestRate: Math.max(prevStat.bestRate || 0, rate)
+      };
+
+      // Unit-clear trivia unlocks
+      if (s.unit === `u16`) {
+        unlockTriviaCard(`t_m2`);
+        if (rate >= 80) unlockTriviaCard(`t_m4`);
+      } else if (s.unit === `u17`) {
+        unlockTriviaCard(`t_t2`);
+        if (rate >= 80) unlockTriviaCard(`t_t4`);
+      } else if (s.unit === `u18`) {
+        unlockTriviaCard(`t_s2`);
+        if (rate >= 80) unlockTriviaCard(`t_s3`);
+      } else if (s.unit === `all`) {
+        unlockTriviaCard(`t_m2`);
+        unlockTriviaCard(`t_t2`);
+        unlockTriviaCard(`t_s2`);
+        unlockTriviaCard(`t_s4`);
+        if (rate >= 80) {
+          unlockTriviaCard(`t_m4`);
+          unlockTriviaCard(`t_t4`);
+          unlockTriviaCard(`t_s3`);
+        }
+      }
+
+      // Rank judgment for this session
+      let rankTitle = `歴史見習い`;
+      let rankMsg = `復習の陣まであきらめずに全問クリアしました！繰り返すほど記憶は強くなります。`;
+      if (rate >= 90) {
+        rankTitle = `歴史大魔導士`;
+        rankMsg = `驚異の知識と集中力！ほぼすべての問題を初見で解き明かしました！`;
+      } else if (rate >= 75) {
+        rankTitle = `歴史賢者`;
+        rankMsg = `すばらしい実力です！重要用語のつながりをしっかり理解できています。`;
+      } else if (rate >= 60) {
+        rankTitle = `歴史上級魔導士`;
+        rankMsg = `着実に力がついています！間違えた問題も復習でしっかり克服できました。`;
+      }
+
+      const rankTitleEl = document.getElementById(`result-rank-title`);
+      const rankMsgEl = document.getElementById(`result-rank-message`);
+      const firstTryEl = document.getElementById(`res-first-try`);
+      const retriesEl = document.getElementById(`res-retries`);
+      const earnedEl = document.getElementById(`res-earned-pts`);
+      const comboEl = document.getElementById(`res-best-combo`);
+
+      if (rankTitleEl) rankTitleEl.textContent = rankTitle;
+      if (rankMsgEl) rankMsgEl.textContent = rankMsg;
+      if (firstTryEl) firstTryEl.textContent = firstCorrect + ` / ` + totalQ + ` (` + rate + `%)`;
+      if (retriesEl) retriesEl.textContent = retryFixed + `問`;
+      if (earnedEl) earnedEl.textContent = `+` + s.earnedPts + ` PT`;
+      if (comboEl) comboEl.textContent = s.bestSessionCombo + `連続`;
+
+      // Render newly unlocked trivia cards if any
+      const unlockedBox = document.getElementById(`result-unlocked-trivia-box`);
+      const unlockedList = document.getElementById(`result-unlocked-list`);
+      if (unlockedBox && unlockedList) {
+        if (lastNewlyUnlocked.length > 0) {
+          unlockedBox.classList.remove(`hidden`);
+          unlockedList.innerHTML = lastNewlyUnlocked.map(function(tid) {
+            const card = TRIVIA_CARDS.find(function(c) { return c.id === tid; });
+            return card ? buildTriviaCardHtml(card, true) : ``;
+          }).join(``);
+        } else {
+          unlockedBox.classList.add(`hidden`);
+          unlockedList.innerHTML = ``;
+        }
+      }
+
+      // Clear active session once finished
+      appState.activeSession = null;
+      savePersistedState();
+      renderTopBar();
+      navigateTo(`result`);
+    }
+
+    // =========================================================================
+    // 8. TRIVIA COLLECTION VIEW
+    // =========================================================================
+    function setTriviaFilter(filterKey) {
+      triviaFilter = filterKey;
+      const btns = document.querySelectorAll(`.filter-btn`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`active`, b.getAttribute(`data-filter`) === filterKey);
+      });
+      renderTrivia();
+    }
+
+    function buildTriviaCardHtml(card, isUnlocked) {
+      if (isUnlocked) {
+        return `<article class="trivia-card unlocked">
+          <div class="trivia-header">
+            <span class="era-badge">` + card.eraLabel + `</span>
+            <i data-lucide="unlock" width="16" height="16"></i>
+          </div>
+          <h3 class="trivia-title">` + card.title + `</h3>
+          <p class="trivia-body">` + card.body + `</p>
+        </article>`;
+      }
+      return `<article class="trivia-card locked">
+        <div class="trivia-header">
+          <span class="era-badge">` + card.eraLabel + `</span>
+          <i data-lucide="lock" width="16" height="16"></i>
+        </div>
+        <h3 class="trivia-title">？？？［封印された記録］</h3>
+        <p class="trivia-condition">解放条件：` + card.conditionLabel + `</p>
+      </article>`;
+    }
+
+    function renderTrivia() {
+      renderTopBar();
+      const grid = document.getElementById(`trivia-grid`);
+      if (!grid) return;
+
+      const filtered = TRIVIA_CARDS.filter(function(card) {
+        return triviaFilter === `all` || card.era === triviaFilter;
+      });
+
+      grid.innerHTML = filtered.map(function(card) {
+        const unlocked = appState.unlockedTrivia.indexOf(card.id) !== -1;
+        return buildTriviaCardHtml(card, unlocked);
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 9. TWO-STEP INLINE RESET & KEYBOARD SUPPORT
+    // =========================================================================
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `本当にリセットしますか？（もう一度クリック）`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `記録をリセットする`;
+          }
+        }, 5000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `記録をリセットする`;
+      appState = cloneObj(DEFAULT_STATE);
+      savePersistedState();
+      navigateTo(`home`);
+    }
+
+    document.addEventListener(`keydown`, function(e) {
+      if (currentView !== `quiz` || !appState.activeSession) return;
+      if (e.key === ` ` || e.key === `Enter`) {
+        const activeTag = document.activeElement ? document.activeElement.tagName : ``;
+        if (activeTag === `BUTTON`) return;
+        if (!appState.activeSession.revealed) {
+          e.preventDefault();
+          revealAnswer();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadPersistedState();
+      renderHome();
+      refreshIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
